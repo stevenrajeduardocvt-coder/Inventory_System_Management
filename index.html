@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMS — Inventory Management System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SIGN UP SCREEN
+  ============================================================ -->
+  <div id="signup-screen" class="screen auth-screen active">
+    <div class="auth-card">
+      <p class="auth-wordmark">IMS &mdash; Inventory System</p>
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-sub">Register to access the inventory system</p>
+
+      <div class="field">
+        <label class="field-label" for="su-username">Username</label>
+        <input class="field-input" type="text" id="su-username"
+               placeholder="Choose a username" autocomplete="off" />
+        <span class="field-error" id="su-username-err"></span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="su-password">Password</label>
+        <input class="field-input" type="password" id="su-password"
+               placeholder="Min. 8 chars, mixed case, not all numbers" />
+        <span class="field-error" id="su-password-err"></span>
+      </div>
+
+      <div class="pw-rules" id="su-rules">
+        <div class="rule" id="su-r-len">
+          <div class="rule-dot"></div>
+          <span>At least 8 characters</span>
+        </div>
+        <div class="rule" id="su-r-num">
+          <div class="rule-dot"></div>
+          <span>Not only numbers</span>
+        </div>
+        <div class="rule" id="su-r-mix">
+          <div class="rule-dot"></div>
+          <span>Mix of uppercase &amp; lowercase</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="su-confirm">Confirm Password</label>
+        <input class="field-input" type="password" id="su-confirm"
+               placeholder="Re-enter your password" />
+        <span class="field-error" id="su-confirm-err"></span>
+      </div>
+
+      <button class="btn-primary" onclick="doSignup()">Create Account</button>
+
+      <p class="auth-switch">
+        Already have an account? <a onclick="goTo('login')">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       LOGIN SCREEN
+  ============================================================ -->
+  <div id="login-screen" class="screen auth-screen">
+    <div class="auth-card">
+      <p class="auth-wordmark">IMS &mdash; Inventory System</p>
+      <h1 class="auth-title">Sign in</h1>
+      <p class="auth-sub">Welcome back. Enter your credentials.</p>
+
+      <div class="field">
+        <label class="field-label" for="li-username">Username</label>
+        <input class="field-input" type="text" id="li-username"
+               placeholder="Your username" autocomplete="off" />
+        <span class="field-error" id="li-username-err"></span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="li-password">Password</label>
+        <input class="field-input" type="password" id="li-password"
+               placeholder="Your password" />
+        <span class="field-error" id="li-password-err"></span>
+      </div>
+
+      <!-- Live password rules shown while typing -->
+      <div class="pw-rules" id="li-rules">
+        <div class="rule" id="li-r-len">
+          <div class="rule-dot"></div>
+          <span>At least 8 characters</span>
+        </div>
+        <div class="rule" id="li-r-num">
+          <div class="rule-dot"></div>
+          <span>Not only numbers</span>
+        </div>
+        <div class="rule" id="li-r-mix">
+          <div class="rule-dot"></div>
+          <span>Mix of uppercase &amp; lowercase</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()">Sign In</button>
+
+      <p class="auth-switch">
+        No account yet? <a onclick="goTo('signup')">Create one</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       INVENTORY SCREEN
+  ============================================================ -->
+  <div id="inventory-screen" class="screen">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-logo">IMS</span>
+        <div class="topbar-divider"></div>
+        <p class="topbar-user">Signed in as <span id="display-user">—</span></p>
+      </div>
+      <button class="btn-ghost" onclick="doLogout()">Sign out</button>
+    </header>
+
+    <main class="inv-main">
+
+      <!-- Page Header -->
+      <div class="page-hd">
+        <div>
+          <h2 class="page-title">Inventory</h2>
+          <p class="page-sub" id="item-count">0 items tracked</p>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-label">Total Items</p>
+          <p class="stat-value" id="stat-total">0</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Total Units</p>
+          <p class="stat-value" id="stat-units">0</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Low Stock (&le;5)</p>
+          <p class="stat-value low" id="stat-low">0</p>
+        </div>
+      </div>
+
+      <!-- Add Item Form -->
+      <div class="add-panel">
+        <p class="add-panel-title">Add New Item</p>
+        <div class="add-grid">
+          <div class="fg">
+            <label for="new-name">Item Name</label>
+            <input type="text" id="new-name" placeholder="e.g. Mechanical Keyboard" />
+          </div>
+          <div class="fg">
+            <label for="new-cat">Category</label>
+            <input type="text" id="new-cat" placeholder="e.g. Electronics" />
+          </div>
+          <div class="fg">
+            <label for="new-qty">Quantity</label>
+            <input type="number" id="new-qty" placeholder="0" min="0" />
+          </div>
+          <button class="btn-add" onclick="addItem()">+ Add</button>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px">#</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th class="r">Quantity</th>
+              <th class="r" style="width:64px"></th>
+            </tr>
+          </thead>
+          <tbody id="inv-body"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- JavaScript (loaded last so the DOM is ready) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
